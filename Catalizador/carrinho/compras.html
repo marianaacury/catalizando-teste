@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Carrinho de Compras - CATALIZADOR">
+    <meta name="keywords" content="carrinho de compras, produtos, checkout">
+    <title>Carrinho</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        crossorigin="anonymous"></script>
+    <link rel="icon" href="../img/icone.png" type="icon/x-image">
+    <link rel="stylesheet" href="../css/style2.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+        integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        
+    </style>
+</head>
+
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#"><img src="../img/icone.png" alt="" style="height: 40px; width: auto;"></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="../index.html">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../login/login.html">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../sobre/sobre.html">Sobre nós</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../comunidade/comunidade.html">Comunidade</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../materiais/materiais.html">Materiais</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../dicas/dicas.html">Dicas</a>
+          </li>
+         
+          <li class="nav-item">
+            <a class="nav-link" href="../contato/contato.html">Contato</a>
+          </li>
+           <li class="nav-item">
+            <a class="nav-link" href="../loja/loja.html">Loja</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="../carrinho/compras.html">Carrinho</a>
+          </li>
+          <li class="nav-item position-relative">
+            <a class="nav-link" href="#" id="cartDropdownToggle" data-bs-toggle="dropdown" aria-expanded="false"></a>
+            <i class="bi bi-cart-fill"></i>
+            <span id="cart-count"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              style="display: none;">
+              0
+            </span>
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end p-3" aria-labelledby="cartDropdownToggle"
+              style="min-width: 300px;" id="cartDropdownMenu">
+              <li id="cart-items-list">Seu carrinho está vazio.</li>
+              <li>
+                <hr class="dropdown-divider">
+              </li>
+              <li><a class="dropdown-item text-center" href="../carrinho/compras.html">Ver Carrinho</a></li>
+            </ul>
+          </li>
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+        </ul>
+            </div>
+        </div>
+    </nav>
+    <br>
+    <div class="container">
+        <h2 class="title"> <span>Carrinho de Compras</span></h2>
+
+
+        <div id="empty-box" class="empty d-none">
+            Seu carrinho está vazio. <a href="../loja/loja.html" class="link-success fw-semibold">Voltar para a loja</a>.
+        </div>
+
+
+        <div class="table-responsive">
+            <table id="cart-table" class="table table-bordered align-middle d-none">
+                <thead class="table-light">
+                    <tr>
+                        <th>Produto</th>
+                        <th style="width:140px;">Quantidade</th>
+                        <th style="width:150px;">Preço</th>
+                        <th style="width:150px;">Subtotal</th>
+                        <th style="width:120px;">Ação</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items"></tbody>
+                <tfoot>
+                    <tr>
+                        <th colspan="3" class="text-end">Total:</th>
+                        <th>R$ <span id="cart-total">0,00</span></th>
+                        <th></th>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="modal fade" id="meuModal" tabindex="-1" aria-labelledby="meuModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="meuModalLabel">Resumo da Compra</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div id="modal-cart-items">
+                        </div>
+
+
+                        <hr>
+
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6>Resumo do Pedido</h6>
+                                <table class="table table-sm">
+                                    <tr>
+                                        <td>Subtotal:</td>
+                                        <td class="text-end" id="modal-subtotal">R$ 0,00</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Frete:</td>
+                                        <td class="text-end">R$ 0,00</td>
+                                    </tr>
+                                    <tr class="fw-bold">
+                                        <td>Total:</td>
+                                        <td class="text-end" id="modal-total">R$ 0,00</td>
+                                    </tr>
+                                </table>
+                            </div>
+
+
+                            <div class="col-md-6">
+                                <h6>Opções de Pagamento</h6>
+                                <div id="payment-options">
+                                </div>
+                                <hr>
+                                <h6>Parcelamento</h6>
+                                <div id="parcelamento-options">
+                                    <button type="button" class="btn btn-outline-primary w-100 mb-2"
+                                        onclick="toggleInstallmentOptions()">
+                                        Escolher opções de parcelamento
+                                    </button>
+                                    <div id="installment-details" class="d-none">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="alert alert-info mt-3">
+                            <small><i class="fas fa-info-circle"></i> Parcelamento sem juros em até 12x no cartão de
+                                crédito</small>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Continuar
+                            Comprando</button>
+                        <a href="../comprasfinalizadas/finalizadas.html" class="btn btn-success">Finalizar Compra</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mt-3" style="margin-bottom: 2rem;">
+            <a href="../loja/loja.html" class="btn btn-outline-success">Continuar comprando</a>
+            <button id="checkout-btn" type="button" class="btn btn-primary">Finalizar compra</button>
+        </div>
+    </div>
+    
+
+    </body>
+    <footer>
+    <div class="footer-container">
+        <div class="footer-section">
+            <img src="../img/icone.png" alt="Logo" width="40">
+            <h4>Institucional</h4>
+            <a href="../index.html">Home</a>
+            <a href="../sobre/sobre.html">Quem somos?</a>
+            <a href="../sobre/sobre.html">Desenvolvedores</a>
+        </div>
+        <div class="footer-section">
+            <h4>Materiais</h4>
+            <a href="../materiais/materiais.html">Materiais</a>
+            <a href="../materiais/materiais.html">Textoteca</a>
+        </div>
+        <div class="footer-section">
+            <h4>Loja</h4>
+            <a href="../loja/loja.html">Loja</a>
+            <a href="../carrinho/compras.html">Carrinho</a>
+        </div>
+        <div class="footer-section">
+            <h4>Dicas</h4>
+            <a href="../dicas/dicas.html">Dicas</a>
+            <a href="../dicas/o-que-fazer-no-antes-do-dia-do-vestibular.html">O que fazer antes do vestibular?</a>
+            <a href="../dicas/estrategias-de-estudo.html">Estratégias de estudo</a>
+            <a href="../dicas/metodos-de-revisao.html">Métodos de revisão</a>
+        </div>
+        <div class="footer-section">
+            <h4>Comunidade</h4>
+            <a href="../comunidade/comunidade.html">Comunidade</a>
+            <a href="../comunidade/notificacoes.html">Notificações</a>
+            <a href="../contato/contato.html">Contato</a>
+            <div class="social-icons">
+                <img src="../img/facebook.png" alt="Facebook">
+                <img src="../img/linkedin.png" alt="LinkedIn">
+                <img src="../img/youtube.png" alt="YouTube">
+                <img src="../img/insta.png" alt="Instagram">
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 Catalizador. Todos os direitos reservados.
+    </div>
+</footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+
+        const catalogo = {
+            "apostila-questoes-ch-enem": { nome: "Apostila de Questões Ciências Humanas (Enem)", preco: 35.00, },
+            "apostila-questoes-cn-enem": { nome: "Apostila de Questões Ciências Naturais (Enem)", preco: 38.50 },
+            "apostila-questoes-lp-enem": { nome: "Apostila de Questões Linguagens e Códigos (Enem)", preco: 42.00 },
+            "apostila-questoes-matematica-enem": { nome: "Apostila de Questões Matemática (Enem)", preco: 40.00 },
+            "apostila-questoes-redacao-enem": { nome: "Apostila de 100 folhas de Redação (Enem)", preco: 15.00 },
+            "apostila-questoes-padroes-matematica-enem": { nome: "Apostila de Questões Padrões Matemática (Enem)", preco: 30.00 },
+            "caneca-catalizador": { nome: "Caneca do CATALIZADOR", preco: 25.00 },
+            "marcador-de-pagina-catalizador": { nome: "Marcador de Página do CATALIZADOR", preco: 5.00 },
+            "blocos-de-notas-catalizador": { nome: "Blocos de Notas do CATALIZADOR", preco: 10.00 },
+        };
+
+        
+        function calcularDesconto(total, quantidade) {
+            if (quantidade >= 5) return total * 0.20; 
+            if (quantidade >= 4) return total * 0.15;
+            if (quantidade === 3) return total * 0.10;
+            if (quantidade === 2) return total * 0.05;
+            return 0;
+        }
+
+        const money = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        const qs = (sel) => document.querySelector(sel);
+
+        let cart = [];
+
+        function loadCart() {
+            try { cart = JSON.parse(localStorage.getItem('cart')) || []; }
+            catch (e) { cart = []; }
+        }
+
+        function saveCart() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        function addFromQuery() {
+            const params = new URLSearchParams(window.location.search);
+            const pid = (params.get('produto') || '').toLowerCase().trim();
+            if (!pid || !catalogo[pid]) return;
+
+            const existente = cart.find(i => i.id === pid);
+            if (existente) {
+            existente.quantidade += 1;
+            } else {
+            const p = catalogo[pid];
+            cart.push({ id: pid, nome: p.nome, quantidade: 1, preco: p.preco });
+            }
+            saveCart();
+
+            history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        function renderCart() {
+            const tbody = qs('#cart-items');
+            const table = qs('#cart-table');
+            const empty = qs('#empty-box');
+
+            tbody.innerHTML = '';
+
+            if (!cart.length) {
+            table.classList.add('d-none');
+            empty.classList.remove('d-none');
+            qs('#cart-total').textContent = '0,00';
+            return;
+            }
+
+            table.classList.remove('d-none');
+            empty.classList.add('d-none');
+
+            let total = 0;
+            let totalQtd = 0;
+            cart.forEach((item, idx) => {
+            const subtotal = item.quantidade * item.preco;
+            total += subtotal;
+            totalQtd += item.quantidade;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+          <td>${item.nome}</td>
+          <td>
+            <div class="input-group input-group-sm" style="max-width: 130px;">
+              <button class="btn btn-outline-secondary" type="button" onclick="alterarQtd(${idx}, -1)">−</button>
+              <input type="number" class="form-control text-center qty" min="1" value="${item.quantidade}"
+                 onchange="alterarQtdDireta(${idx}, this.value)">
+              <button class="btn btn-outline-secondary" type="button" onclick="alterarQtd(${idx}, 1)">+</button>
+            </div>
+          </td>
+          <td>${money(item.preco)}</td>
+          <td>${money(subtotal)}</td>
+          <td><button class="btn btn-danger btn-sm" onclick="removeItem(${idx})">Remover</button></td>
+        `;
+            tbody.appendChild(tr);
+            });
+
+           
+            const desconto = calcularDesconto(total, totalQtd);
+            const totalComDesconto = total - desconto;
+
+            qs('#cart-total').textContent = totalComDesconto.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+
+           
+            let descontoMsg = qs('#cart-desconto-msg');
+            if (!descontoMsg) {
+            descontoMsg = document.createElement('div');
+            descontoMsg.id = 'cart-desconto-msg';
+            descontoMsg.className = 'alert alert-success mt-2';
+            table.parentNode.insertBefore(descontoMsg, table.nextSibling);
+            }
+            if (desconto > 0) {
+            descontoMsg.innerHTML = `Desconto progressivo aplicado: <strong>${money(desconto)}</strong>`;
+            descontoMsg.style.display = '';
+            } else {
+            descontoMsg.style.display = 'none';
+            }
+
+            saveCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function alterarQtd(index, delta) {
+            const nova = Math.max(1, (cart[index].quantidade || 1) + delta);
+            cart[index].quantidade = nova;
+            renderCart();
+        }
+
+        function alterarQtdDireta(index, val) {
+            const nova = Math.max(1, parseInt(val || '1', 10));
+            cart[index].quantidade = nova;
+            renderCart();
+        }
+
+        function renderModalCart() {
+            const modalItems = qs('#modal-cart-items');
+            modalItems.innerHTML = '';
+
+            if (!cart.length) {
+            modalItems.innerHTML = '<p class="text-center text-muted">Seu carrinho está vazio.</p>';
+            qs('#modal-subtotal').textContent = 'R$ 0,00';
+            qs('#modal-total').textContent = 'R$ 0,00';
+            return;
+            }
+
+            let subtotal = 0;
+            let totalQtd = 0;
+
+            cart.forEach(item => {
+            const itemSubtotal = item.quantidade * item.preco;
+            subtotal += itemSubtotal;
+            totalQtd += item.quantidade;
+
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'd-flex justify-content-between align-items-center mb-3 p-3 border rounded';
+            itemDiv.innerHTML = `
+                <div class="d-flex align-items-center">
+                <div>
+                    <h6 class="mb-1">${item.nome}</h6>
+                    <small class="text-muted">Quantidade: ${item.quantidade}</small>
+                </div>
+                </div>
+                <div class="text-end">
+                <h6 class="mb-0">${money(itemSubtotal)}</h6>
+                <small class="text-muted">${money(item.preco)} cada</small>
+                </div>
+            `;
+            modalItems.appendChild(itemDiv);
+            });
+
+            
+            const desconto = calcularDesconto(subtotal, totalQtd);
+            const totalComDesconto = subtotal - desconto;
+
+            qs('#modal-subtotal').textContent = money(subtotal);
+            qs('#modal-total').textContent = money(totalComDesconto);
+
+            
+            let descontoModalMsg = qs('#modal-desconto-msg');
+            if (!descontoModalMsg) {
+            descontoModalMsg = document.createElement('div');
+            descontoModalMsg.id = 'modal-desconto-msg';
+            descontoModalMsg.className = 'alert alert-success mt-2';
+            qs('#modal-cart-items').parentNode.insertBefore(descontoModalMsg, qs('#modal-cart-items').nextSibling);
+            }
+            if (desconto > 0) {
+            descontoModalMsg.innerHTML = `Desconto progressivo aplicado: <strong>${money(desconto)}</strong>`;
+            descontoModalMsg.style.display = '';
+            } else {
+            descontoModalMsg.style.display = 'none';
+            }
+
+            renderPaymentOptions();
+            renderInstallmentOptions(totalComDesconto);
+        }
+
+        function renderPaymentOptions() {
+            const paymentContainer = qs('#payment-options');
+            paymentContainer.innerHTML = `
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="creditCard" value="creditCard" checked>
+                <label class="form-check-label" for="creditCard">
+                 Cartão de Crédito
+                </label>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="debitCard" value="debitCard">
+                <label class="form-check-label" for="debitCard">
+                Cartão de Débito
+                </label>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="pix" value="pix">
+                <label class="form-check-label" for="pix">
+                 PIX
+                </label>
+            </div>
+            <div class="form-check mb-2">
+                <input class="form-check-input" type="radio" name="paymentMethod" id="boleto" value="boleto">
+                <label class="form-check-label" for="boleto">
+                 Boleto Bancário
+                </label>
+            </div>
+            `;
+        }
+
+        function renderInstallmentOptions(total) {
+            const installmentContainer = qs('#parcelamento-options');
+            installmentContainer.innerHTML = '';
+
+            const maxInstallments = 12;
+            const minInstallmentValue = 5.00;
+            const maxPossibleInstallments = Math.min(maxInstallments, Math.floor(total / minInstallmentValue));
+
+            if (maxPossibleInstallments <= 1) {
+            installmentContainer.innerHTML = `
+                <div class="form-check">
+                <input class="form-check-input" type="radio" name="installments" id="installment1" value="1" checked>
+                <label class="form-check-label" for="installment1">
+                    À vista - ${money(total)}
+                </label>
+                </div>
+            `;
+            return;
+            }
+
+            for (let i = 1; i <= maxPossibleInstallments; i++) {
+            const installmentValue = total / i;
+            const installmentDiv = document.createElement('div');
+            installmentDiv.className = 'form-check mb-2';
+
+            let labelText = `${i}x de ${money(installmentValue)}`;
+            if (i === 1) {
+                labelText += ' (à vista)';
+            } else if (i <= 12) {
+                labelText += ' sem juros';
+            }
+
+            installmentDiv.innerHTML = `
+                <input class="form-check-input" type="radio" name="installments" id="installment${i}" value="${i}" ${i === 1 ? 'checked' : ''}>
+                <label class="form-check-label" for="installment${i}">
+                ${labelText}
+                </label>
+            `;
+            installmentContainer.appendChild(installmentDiv);
+            }
+        }
+
+        qs('#checkout-btn').addEventListener('click', () => {
+            if (!cart.length) {
+            alert('Seu carrinho está vazio! Adicione itens antes de prosseguir.');
+            return;
+            }
+
+            renderModalCart();
+            const modal = new bootstrap.Modal(qs('#meuModal'));
+            modal.show();
+
+            cart = [];
+            saveCart();
+            renderCart();
+        });
+
+        window.removeItem = removeItem;
+        window.alterarQtd = alterarQtd;
+        window.alterarQtdDireta = alterarQtdDireta;
+
+        loadCart();
+        addFromQuery();
+        renderCart();
+
+        function atualizarContadorCarrinho() {
+            try {
+            const carrinho = JSON.parse(localStorage.getItem("cart")) || [];
+            const totalItens = carrinho.reduce((acc, p) => acc + (p.quantidade || 0), 0);
+            const contador = document.getElementById("contador-carrinho");
+            if (contador) {
+                contador.innerText = totalItens;
+                contador.style.display = totalItens > 0 ? "inline" : "none";
+            }
+            } catch (e) {
+            console.error("Erro ao atualizar o contador do carrinho:", e);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            atualizarContadorCarrinho();
+            renderCartDropdown();
+
+            const toggle = document.getElementById('cartDropdownToggle');
+            if (toggle) {
+            toggle.addEventListener('click', renderCartDropdown);
+            }
+        });
+
+        window.addEventListener('storage', () => {
+            atualizarContadorCarrinho();
+            renderCartDropdown();
+        });
+
+        function renderCartDropdown() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const cartItemsList = document.getElementById('cart-items-list');
+            if (!cartItemsList) return;
+
+            if (cart.length === 0) {
+            cartItemsList.innerHTML = 'Seu carrinho está vazio.';
+            } else {
+            cartItemsList.innerHTML = cart.map(item => `
+            <div class="mb-2">
+            <strong>${item.nome || item.name || 'Produto'}</strong><br>
+            <small>Qtd: ${item.quantidade || item.qtd || 1}</small>
+            </div>
+        `).join('');
+            }
+        }
+
+
+    </script>
+</html>

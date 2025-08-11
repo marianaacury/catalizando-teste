@@ -1,0 +1,42 @@
+   .bg-body-tertiary {
+      background-color: #18285B  !important;
+      border-bottom: 1px solid #c0caea;
+      transition: background-color 0.3s, border-bottom 0.3s, box-shadow 0.3s;
+     color: #fff;
+    }
+
+    a.bg-body-tertiary {
+      color: white
+    }
+
+    a.fw-bold {
+      color: #fff;
+      text-decoration: none;
+    }
+
+    a.nav-link {
+      color: white;
+      text-decoration: none;
+    }
+     
+   a.nav-link-active {
+    color: white;
+    text-decoration: none;
+   }
+
+    .container {
+      margin-top: 50px;
+    }
+
+    form {
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      background-color: #fff;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.3s, box-shadow 0.3s;
+
+    }
+
+    
